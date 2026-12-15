@@ -19,14 +19,18 @@ const agents: Record<string, TypeConfigAgent> = {
         "temperature": 1,
         "top_p": 1,
       },
-      "^z\-ai\/": {
-        temperature: 0.5,
-        top_p: 1,
-        max_tokens: 1024,
-        stream: false,
-      },
     },
     models: {
+      "stepfun-ai/step-5-preview": {
+        config: {
+          "max_tokens": 4096,
+          "stream": false,
+          "temperature": 0.5,
+          "top_p": 1,
+          "frequency_penalty": 0,
+          "presence_penalty": 0,
+        },
+      },
       "deepseek-ai/deepseek-v4.1-flash": {
         config: {
           temperature: 1,
@@ -35,17 +39,6 @@ const agents: Record<string, TypeConfigAgent> = {
           stream: false,
         },
       },
-      "moonshotai/kimi-k3": {
-        config: {
-          "max_tokens": 16384,
-          "seed": 0,
-          "stream": false,
-          "temperature": 1,
-          "reasoning_effort": "max",
-        },
-      },
-      "z-ai/glm-5.3": {},
-      "z-ai/glm-5.3-flash": {},
       "meta/muse-glimmer-30b": {},
       "meta/llama-3.2-11b-vision-instruct": {},
       "meta/llama-3.2-90b-vision-instruct": {},
@@ -64,17 +57,6 @@ const agents: Record<string, TypeConfigAgent> = {
           top_p: 1,
           max_tokens: 1024,
           stream: false,
-        },
-      },
-      "google/gemma-4-31b-it": {
-        config: {
-          "max_tokens": 1024,
-          "stream": false,
-          "temperature": 0.5,
-          "top_p": 1,
-          "frequency_penalty": 0,
-          "presence_penalty": 0,
-          "seed": 0,
         },
       },
       // models
